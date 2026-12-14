@@ -2,34 +2,37 @@
 
 /* ==========================================================================
    معرض الاعمال
-   - يحمّل 10 صور اولا، وكل ضغطة على "عرض المزيد" تضيف 10 اخرى.
-   - لاضافة صورة: ضع الملف في assets/images/gallery/ ثم اضف اسمه في القائمة ادناه.
+   - يحمّل دفعة صغيرة اولا، وكل ضغطة على "عرض المزيد" تضيف المزيد.
+   - الصور محسّنة WebP داخل assets/images/gallery/
    ========================================================================== */
 
 (function () {
   var BASE = "./assets/images/gallery/";
-  var BATCH = 10;
+  var BATCH = 8;
   var DOTS_VISIBLE = 7;
   var DOT_SIZE = 6;
   var DOT_GAP = 5;
   var DOT_ACTIVE_EXTRA = 12;
 
   var FILES = [
-    "IMG_0002.JPG.jpeg",
-    "IMG_0015.JPG.jpeg",
-    "IMG_0085.JPG.jpeg",
-    "IMG_0098.JPG.jpeg",
-    "IMG_0107.JPG.jpeg",
-    "IMG_0215.JPG.jpeg",
-    "IMG_2183.JPG.jpeg",
-    "IMG_2622.JPG.jpeg",
-    "cxzz.jpeg",
-    "xzccxzc.jpeg",
-    "xzcxszcx.jpeg",
-    "zxc.jpeg",
-    "zxczxsc.jpeg",
-    "WhatsApp Image 202dsf6-12-12 at 3.33.40 PM.jpeg",
-    "WhatsApp Image 202xzc6-12-12 at 3.33.42 PM.jpeg"
+    "01.webp",
+    "02.webp",
+    "03.webp",
+    "04.webp",
+    "05.webp",
+    "06.webp",
+    "07.webp",
+    "08.webp",
+    "09.webp",
+    "10.webp",
+    "11.webp",
+    "12.webp",
+    "13.webp",
+    "14.webp",
+    "15.webp",
+    "16.webp",
+    "17.webp",
+    "18.webp"
   ];
 
   var track = document.getElementById("gTrack");
@@ -66,14 +69,23 @@
 
     for (var i = start; i < end; i++) {
       var figure = document.createElement("figure");
-      figure.className = "g-slide";
+      figure.className = "g-slide is-loading";
 
       var img = document.createElement("img");
-      img.src = BASE + encodeURIComponent(FILES[i]).replace(/%2F/gi, "/");
+      img.src = BASE + FILES[i];
       img.alt = "نتيجة علاج - صورة " + (i + 1);
       img.decoding = "async";
-      img.loading = i === 0 ? "eager" : "lazy";
+      /* تحميل فوري لأول دفعة حتى تظهر الصور مباشرة بدون تأخير lazy */
+      img.loading = "eager";
+      if (i < 2) img.fetchPriority = "high";
       img.draggable = false;
+      img.width = 720;
+      img.height = 480;
+
+      img.addEventListener("load", function () {
+        var slide = this.closest(".g-slide");
+        if (slide) slide.classList.remove("is-loading");
+      });
       img.addEventListener("error", onError);
 
       figure.appendChild(img);
@@ -87,7 +99,10 @@
 
   function onError(event) {
     var slide = event.target.closest(".g-slide");
-    if (slide) slide.classList.add("is-broken");
+    if (slide) {
+      slide.classList.remove("is-loading");
+      slide.classList.add("is-broken");
+    }
   }
 
   /* ---------- الشريحة الحالية ---------- */
@@ -155,7 +170,6 @@
         "g-dot" + (distance === 0 ? " is-active" : distance === 2 ? " d2" : distance >= 3 ? " d3" : "");
     }
 
-    /* مقاسات: النقطة 6px، الفراغ 5px، والنقطة النشطة اعرض بـ 12px */
     var pitch = DOT_SIZE + DOT_GAP;
     var trackWidth = total * pitch - DOT_GAP + DOT_ACTIVE_EXTRA;
     var viewWidth = Math.min(trackWidth, DOTS_VISIBLE * pitch - DOT_GAP + DOT_ACTIVE_EXTRA);
@@ -164,7 +178,6 @@
 
     dotsView.style.width = viewWidth + "px";
     dotsView.classList.toggle("is-clipped", trackWidth > viewWidth);
-    /* الصفحة RTL: بداية الشريط على اليمين، فالازاحة تكون موجبة */
     dotsTrack.style.transform = "translateX(" + shift + "px)";
   }
 
@@ -179,7 +192,6 @@
   fullBtn.addEventListener("click", openLightbox);
 
   track.addEventListener("keydown", function (event) {
-    /* الصفحة RTL: السهم الايسر = التالي */
     if (event.key === "ArrowLeft") {
       event.preventDefault();
       goTo(current + 1);
@@ -194,7 +206,6 @@
     var firstNew = addBatch();
     update();
     moreBtn.disabled = false;
-    /* انتقل الى اول صورة جديدة */
     window.requestAnimationFrame(function () {
       goTo(firstNew);
     });
@@ -236,7 +247,6 @@
     });
     lbClose.addEventListener("click", closeLightbox);
 
-    /* الضغط على الخلفية يغلق */
     lightbox.addEventListener("click", function (event) {
       if (event.target === lightbox) closeLightbox();
     });
@@ -246,7 +256,6 @@
       else if (event.key === "ArrowRight") setLightbox(lbIndex - 1);
     });
 
-    /* السحب باللمس */
     var startX = null;
     lbImg.addEventListener(
       "touchstart",

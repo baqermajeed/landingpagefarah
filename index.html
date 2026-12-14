@@ -19,7 +19,10 @@
       rel="stylesheet"
     />
     <link rel="preload" as="image" href="./assets/images/logo.webp" type="image/webp" />
-    <link rel="stylesheet" href="./assets/css/style.css" />
+    <link rel="preload" as="image" href="./assets/images/leaf-top.webp" type="image/webp" />
+    <link rel="preload" as="image" href="./assets/images/plant-bottom.webp" type="image/webp" />
+    <link rel="preload" as="image" href="./assets/images/gallery/01.webp" type="image/webp" />
+    <link rel="stylesheet" href="./assets/css/style.css?v=20251214n" />
   </head>
 
   <body>
@@ -27,11 +30,12 @@
       <!-- زخرفة النبتة العلوية -->
       <div class="deco-top" aria-hidden="true">
         <img
-          src="./assets/images/Glossy%20Green%20Leafy%20Branch.png"
+          src="./assets/images/leaf-top.webp"
           alt=""
-          width="700"
-          height="600"
+          width="360"
+          height="309"
           decoding="async"
+          fetchpriority="high"
         />
       </div>
 
@@ -41,9 +45,10 @@
           <img
             src="./assets/images/logo.webp"
             alt="شعار مركز فرح التخصصي لطب الاسنان"
-            width="360"
-            height="360"
+            width="256"
+            height="256"
             fetchpriority="high"
+            decoding="async"
           />
         </div>
         <h1>مركز فرح التخصصي لطب الاسنان</h1>
@@ -217,20 +222,24 @@
 
         <!-- العرض -->
         <section class="promo" aria-label="عرض الفحص المجاني">
+          <span class="promo-badge" aria-hidden="true">
+            <img src="./assets/icons/promo-badge.svg" alt="" width="54" height="54" />
+            <span class="promo-badge-text">مجاني</span>
+          </span>
           <img
             class="promo-plant"
             src="./assets/images/plant-bottom.webp"
             alt=""
-            width="143"
-            height="131"
-            loading="lazy"
+            width="320"
+            height="292"
             decoding="async"
+            fetchpriority="high"
           />
           <div class="promo-body">
             <h3>مركز فرح التخصصي لطب الاسنان</h3>
             <p>يقدم الى جميع المرضى فحص مجاني دائما</p>
             <span class="promo-line"></span>
-            <a class="promo-btn" href="tel:+9647833003002">احجز موعدك الان</a>
+            <a class="promo-btn" href="https://wa.me/9647833003002" target="_blank" rel="noopener">احجز موعدك الان</a>
           </div>
         </section>
 
@@ -276,8 +285,8 @@
 
           <div class="map" id="map">
             <iframe
-              title="موقع مركز فرح على خرائط Google"
-              src="https://www.google.com/maps?q=%D9%85%D8%B1%D9%83%D8%B2%20%D9%81%D8%B1%D8%AD%20%D9%84%D8%B2%D8%B1%D8%A7%D8%B9%D8%A9%20%D9%88%D8%AA%D8%AC%D9%85%D9%8A%D9%84%20%D9%88%D8%AA%D9%82%D9%88%D9%8A%D9%85%20%D8%A7%D9%84%D8%A7%D8%B3%D9%86%D8%A7%D9%86%20-%20%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1%20%D9%85%D9%87%D9%86%D8%AF%20%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%83%D9%8A&ll=32.0004947,44.3443847&z=17&hl=ar&output=embed"
+              title="موقع مركز فرح على الخريطة"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=44.3403847%2C31.9964947%2C44.3483847%2C32.0044947&amp;layer=mapnik&amp;marker=32.0004947%2C44.3443847"
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
               allowfullscreen
@@ -303,8 +312,8 @@
             <p>مواقع التواصل الاجتماعي</p>
           </div>
           <nav class="social-links">
-            <a href="https://wa.me/9647833003002" target="_blank" rel="noopener" aria-label="واتساب">
-              <img src="./assets/icons/whatsapp.svg" alt="" width="22" height="22" />
+            <a href="https://www.tiktok.com/@farah.kindy.dentalcenter" target="_blank" rel="noopener" aria-label="تيك توك">
+              <img src="./assets/icons/tiktok.svg" alt="" width="22" height="22" />
             </a>
             <a href="https://www.instagram.com/farah_dental_center" target="_blank" rel="noopener" aria-label="انستغرام">
               <img src="./assets/icons/instagram.svg" alt="" width="22" height="22" />
@@ -333,7 +342,7 @@
     </dialog>
 
     <div class="toast" id="toast" role="status" aria-live="polite">تم نسخ الرقم</div>
-    <script src="./assets/js/main.js" defer></script>
-    <script src="./assets/js/gallery.js" defer></script>
+    <script src="./assets/js/main.js?v=20251214m" defer></script>
+    <script src="./assets/js/gallery.js?v=20251214m" defer></script>
   </body>
 </html>
